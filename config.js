@@ -3,11 +3,11 @@
  * GitHub Pages は静的配信のため、ここに実値を入れてからコミット・デプロイする。
  */
 window.KURESUKE_CONFIG = {
-  // 問い合わせ先メールアドレス（必須）。プライバシーポリシー第8章・サポートページに反映される。
-  contactEmail: "REPLACE_WITH_CONTACT_EMAIL",
+  // 問い合わせ先メールアドレス（必須・全アプリ共通）。プライバシーポリシー第8章・サポートページに反映される。
+  contactEmail: "cannappworks@gmail.com",
 
   // 運営者名（必須）。フッターとプライバシーポリシーに表示。
-  operator: "クレスケ運営",
+  operator: "Cann App Works",
 
   // App Store 公開後にダウンロード URL を設定（未公開なら空のまま。ボタンは非表示になる）。
   appStoreUrl: "",
