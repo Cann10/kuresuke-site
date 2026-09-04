@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プライバシーポリシー — クレスケ</title>
+<meta name="description" content="クレスケ（iOS アプリ）のプライバシーポリシー。取得・保存する情報、メールデータの利用、外部通信、広告と同意管理、クレスケ Pro、連携解除とデータ削除。">
+<link rel="stylesheet" href="style.css">
+<script src="config.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">クレスケ</a>
+    <nav class="nav" aria-label="サイト">
+      <a href="index.html">ホーム</a>
+      <a href="support.html">サポート</a>
+      <a href="privacy.html" aria-current="page">プライバシーポリシー</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>クレスケ プライバシーポリシー</h1>
+  <p class="updated">最終更新日：<span data-config="privacyUpdated">2026年9月4日</span></p>
+
+  <h2>1. 取得・保存する情報</h2>
+  <p>本アプリは、利用者が登録したカード名、任意の支払日、請求額、請求の支払日、登録日時を端末内に保存します。メールから請求を取り込んだ場合は、重複取込と後から届く確定通知の判定に必要な provider・アカウント識別子・message ID・メール受信日時も端末内に保存します。</p>
+  <p>メールの最終確認日時は、自動確認の間隔管理と画面表示のため UserDefaults に保存します。</p>
+  <p>連携した Gmail のメールアドレス、OAuth access token、refresh token、有効期限、許可済み scope と、iCloud Mail のメールアドレス・App用パスワードは iOS Keychain にのみ保存します。UserDefaults や SwiftData には保存しません。</p>
+
+  <h2>2. メールデータの利用</h2>
+  <p>Gmail 連携は任意です。読み取り専用の <code>gmail.readonly</code> scope の要求（Google の同意画面）は、利用者が連携を明示的に操作したときだけ行います。連携後は、アプリ起動時とフォアグラウンド復帰時に、前回の正常確認から一定時間（約6時間）以上経過している場合のみ、Keychain に保存済みのアクセストークンで新しい請求メールを自動確認します。手動更新はこの間隔に関係なく実行できます。</p>
+  <p>iCloud Mail 連携は任意です。<code>imap.mail.me.com</code> の受信箱へポート993・TLS で接続し、受信のみを行います。SMTP・メール送信・削除・変更は行いません。</p>
+  <p>いずれの取得でも、登録カードの公式送信元候補、請求関連キーワード、最近の期間に検索を絞り、候補メールのみを取得します。候補メールの本文は請求額・支払日の抽出のために一時的に読み取り、抽出後は保持しません。</p>
+  <p>メール本文の抽出処理は iPhone 内で行います。メール本文をクレスケのデータとして保存したり、開発者のサーバー・広告SDK・外部AIへ送信したりしません。</p>
+
+  <h2>3. 外部通信と第三者サービス</h2>
+  <p>Gmail 連携時は Google OAuth と Gmail API、iCloud Mail 連携時は Apple の iCloud Mail IMAP サーバーへ通信します。無料版の広告表示と同意管理のため、Google Mobile Ads SDK と Google User Messaging Platform（UMP）SDK が Google へ通信します。Pro 購入時と復元時は Apple の StoreKit を利用します。自前のバックエンド、Firebase、外部AI、独立した Analytics SDK は使用しません。</p>
+  <p>メール本文、message ID、メール受信日時、カード名、請求額、支払日、請求解析結果を広告SDKへ渡しません。メール Parser と広告モジュールはコード上で分離されており、メールサービスから受け取った情報を広告配信や広告ターゲティングに利用しません。</p>
+  <p>本アプリにおける Google API から受け取った情報の利用は、<a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener" target="_blank">Google API Services User Data Policy</a>（Limited Use requirements を含む）に従います。</p>
+
+  <h2>4. 広告と同意管理</h2>
+  <p>無料版ではホーム画面下部に Google AdMob のバナー広告を表示します。クレスケ Pro 購入済みの場合は広告を読み込まず、表示領域も設けません。Google Mobile Ads SDK は、広告配信、効果測定、不正防止、サービス改善、診断のため、IP アドレスから推定されるおおよその位置情報、端末識別子、表示・操作した広告に関する情報、アプリの起動やタップなどの操作情報、クラッシュ情報、起動時間・ハング率・エネルギー使用量などのパフォーマンス情報を収集する場合があります。</p>
+  <p>本アプリは、広告の個人向け最適化と publisher first-party ID を SDK 設定で無効にしています。App Tracking Transparency（ATT）による追跡許可は要求せず、IDFA を前提とした広告実装を行いません。地域や適用法令に応じ、Google UMP で同意情報を更新し、必要な場合だけ同意画面と設定画面の「広告のプライバシー設定」を提供します。</p>
+  <p>Google によるデータの取扱いは、<a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google のプライバシーポリシー</a>および Google Mobile Ads SDK の公開情報に従います。</p>
+
+  <h2>5. クレスケ Pro</h2>
+  <p>クレスケ Pro は App Store の買い切り型アプリ内課金です。価格と決済は Apple が処理し、本アプリは StoreKit 2 の検証済み Transaction entitlement を購入状態の正として確認します。購入状態を UserDefaults や SwiftData へ保存せず、購入情報を開発者のサーバーへ送信しません。</p>
+
+  <h2>6. 取得しない情報</h2>
+  <p>本アプリは、カード番号、有効期限、セキュリティコード、カード会社のログイン情報、Google パスワード、Apple Account の通常のパスワードを取得しません。メールの送信、削除、変更も行いません。</p>
+
+  <h2>7. 連携解除とデータ削除</h2>
+  <p>利用者は、設定画面からアカウントごとにメール連携を解除できます。Gmail は Google 側の OAuth 許可を取り消し、端末の Keychain に保存されたメールアドレスと token を削除します。iCloud Mail は端末の Keychain に保存されたメールアドレスと App用パスワードを削除します。保存済みの請求はこの操作では削除されません。</p>
+  <p>「すべてのデータを削除」を実行すると、カード、請求、message ID、端末の Gmail アカウント情報と OAuth token、iCloud Mail のメールアドレスと App用パスワード、テーマ設定を削除します。クレスケ Pro の購入履歴は App Store で管理されるため削除されません。Google 側の許可も取り消す場合は、先に各 Gmail アカウントの連携を解除してください。</p>
+  <p>広告の同意設定を変更できる地域では、設定画面の「広告のプライバシー設定」から変更できます。Google が広告配信のために処理するデータについては、Google の案内に従ってください。</p>
+
+  <h2>8. お問い合わせ</h2>
+  <p>本ポリシーおよび本アプリに関するお問い合わせは、
+    <a data-config="contactEmail" href="mailto:REPLACE_WITH_CONTACT_EMAIL">REPLACE_WITH_CONTACT_EMAIL</a>
+    までご連絡ください。</p>
+  <p>運営者：<span data-config="operator">運営者名</span></p>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="nav" aria-label="フッター">
+      <a href="index.html">ホーム</a>
+      <a href="support.html">サポート</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </nav>
+    <div>お問い合わせ：<a data-config="contactEmail" href="mailto:REPLACE_WITH_CONTACT_EMAIL">REPLACE_WITH_CONTACT_EMAIL</a></div>
+    <div>&copy; <span data-config="year">2026</span> <span data-config="operator">運営者名</span>（クレスケ）</div>
+  </div>
+</footer>
+
+</body>
+</html>

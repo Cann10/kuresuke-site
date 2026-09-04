@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サポート — クレスケ</title>
+<meta name="description" content="クレスケの使い方、メール連携、プライバシー、連携解除、クレスケ Pro、お問い合わせ先。">
+<link rel="stylesheet" href="style.css">
+<script src="config.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">クレスケ</a>
+    <nav class="nav" aria-label="サイト">
+      <a href="index.html">ホーム</a>
+      <a href="support.html" aria-current="page">サポート</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>サポート</h1>
+  <p class="lead">よくある質問と、お問い合わせ先です。</p>
+
+  <div class="callout">
+    <p><strong>お問い合わせ</strong></p>
+    <p>不具合・ご要望・プライバシーに関するご連絡は
+      <a data-config="contactEmail" href="mailto:REPLACE_WITH_CONTACT_EMAIL">REPLACE_WITH_CONTACT_EMAIL</a>
+      までお願いします。アプリのバージョンと iOS のバージョン、発生手順を添えていただけると助かります。</p>
+  </div>
+
+  <h2>よくある質問</h2>
+  <div class="faq">
+
+    <h3>メール連携は必須ですか？</h3>
+    <p>いいえ。メールを連携しなくても、請求額と支払日を手入力したり、メール本文を貼り付けて取り込めます。Gmail・iCloud Mail のどちらの連携も任意です。</p>
+
+    <h3>アプリはメールの何を読み取りますか？</h3>
+    <p>受信トレイ全体は取得しません。登録カードの公式送信元候補、請求関連キーワード、最近の期間に検索を絞り、候補となったメールだけを取得します。候補メールの本文は請求額・支払日の抽出のために一時的に読み取り、抽出後は保持しません。</p>
+
+    <h3>メール本文は保存されますか？外部に送信されますか？</h3>
+    <p>メール本文の抽出処理は iPhone 内で行います。メール本文をクレスケのデータとして保存したり、開発者サーバー・広告SDK・外部AIへ送信したりしません。端末に保存するのは、確認・保存した請求（カード名・請求額・支払日）と、重複防止・後から届く確定通知の判定に必要な provider・アカウント識別子・message ID・メール受信日時です。</p>
+
+    <h3>Gmail はいつアクセスされますか？</h3>
+    <p>読み取り専用スコープ <code>gmail.readonly</code> の許可（Google の同意画面）は、連携を明示的に操作したときだけ求めます。連携後は、アプリ起動時とフォアグラウンド復帰時に、前回の正常確認から一定時間（約6時間）以上経過している場合のみ、保存済みのアクセストークンで新しい請求メールを自動確認します。手動更新はこの間隔に関係なく実行できます。</p>
+
+    <h3>iCloud Mail 連携では何をしますか？</h3>
+    <p>Apple 公式サイトで発行した「App用パスワード」で <code>imap.mail.me.com</code> の受信箱へポート993・TLS 接続し、受信のみを行います。SMTP・メール送信・削除・変更は行いません。通常の Apple Account のパスワードは入力・保存しません。</p>
+
+    <h3>取り込んだ金額や日付が違う／空欄になっています</h3>
+    <p>メールの文面によっては金額や支払日を取得できないことがあります。その場合は勝手に 0 円や当日の日付を入れず、「要確認」として空欄のまま確認画面に表示します。確認画面で修正してから保存してください。</p>
+
+    <h3>連携を解除したい</h3>
+    <p>設定画面からアカウントごとに解除できます。Gmail は Google 側の OAuth 許可を取り消し、端末の Keychain に保存されたメールアドレスと token を削除します。iCloud Mail は端末の Keychain のメールアドレスと App用パスワードを削除します。保存済みの請求はこの操作では削除されません。</p>
+
+    <h3>すべてのデータを消したい</h3>
+    <p>設定画面の「すべてのデータを削除」で、カード・請求・message ID・端末の Gmail アカウント情報と OAuth token・iCloud Mail のメールアドレスと App用パスワード・テーマ設定を削除します。クレスケ Pro の購入履歴は App Store で管理されるため削除されません。Google 側の許可も取り消す場合は、先に各 Gmail アカウントの連携を解除してください。</p>
+
+    <h3>広告について</h3>
+    <p>無料版はホーム画面下部に Google AdMob のバナー広告を表示します。クレスケ Pro を購入済みの場合は広告を読み込まず、表示領域も設けません。広告の個人向け最適化と publisher first-party ID は無効化しており、App Tracking Transparency（ATT）による追跡許可は求めません。同意設定を変更できる地域では、設定画面の「広告のプライバシー設定」から変更できます。</p>
+
+    <h3>クレスケ Pro とは？購入を復元したい</h3>
+    <p>クレスケ Pro は App Store の買い切り型アプリ内課金で、広告の非表示、メール連携アカウント数の拡張、テーマの解放などが含まれます。価格と決済は Apple が処理します。機種変更などで購入が反映されない場合は、Pro 画面の「購入を復元」をお試しください。</p>
+
+    <h3>対応カード会社は？</h3>
+    <p>楽天カード、三井住友カード、PayPayカード、JCB、イオンカード、エポスカード、dカード、ビューカード、American Express、ダイナースクラブ、セブンカード・プラス、TS CUBICカード、ジャックスカード、アプラスカード、ポケット／ファミマカード、リクルートカードなど。順次追加します。</p>
+
+    <h3>動作環境</h3>
+    <p>iOS 17 以上の iPhone。</p>
+
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="nav" aria-label="フッター">
+      <a href="index.html">ホーム</a>
+      <a href="support.html">サポート</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </nav>
+    <div>お問い合わせ：<a data-config="contactEmail" href="mailto:REPLACE_WITH_CONTACT_EMAIL">REPLACE_WITH_CONTACT_EMAIL</a></div>
+    <div>&copy; <span data-config="year">2026</span> <span data-config="operator">運営者名</span>（クレスケ）</div>
+  </div>
+</footer>
+
+</body>
+</html>
