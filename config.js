@@ -10,10 +10,10 @@ window.KURESUKE_CONFIG = {
   operator: "Cann App Works",
 
   // App Store 公開後にダウンロード URL を設定（未公開なら空のまま。ボタンは非表示になる）。
-  appStoreUrl: "",
+  appStoreUrl: "https://apps.apple.com/jp/app/id6808467228",
 
   // 最終更新日（プライバシーポリシー表示用）。
-  privacyUpdated: "2026年9月4日"
+  privacyUpdated: "2026年12月7日"
 };
 
 // ---- 反映処理（編集不要） ----

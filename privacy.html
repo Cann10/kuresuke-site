@@ -25,11 +25,12 @@
 <main class="wrap">
 
   <h1>クレスケ プライバシーポリシー</h1>
-  <p class="updated">最終更新日：<span data-config="privacyUpdated">2026年9月4日</span></p>
+  <p class="updated">最終更新日：<span data-config="privacyUpdated">2026年12月7日</span></p>
 
   <h2>1. 取得・保存する情報</h2>
   <p>本アプリは、利用者が登録したカード名、任意の支払日、請求額、請求の支払日、登録日時を端末内に保存します。メールから請求を取り込んだ場合は、重複取込と後から届く確定通知の判定に必要な provider・アカウント識別子・message ID・メール受信日時も端末内に保存します。</p>
   <p>メールの最終確認日時は、自動確認の間隔管理と画面表示のため UserDefaults に保存します。</p>
+  <p>支払日の通知の設定（オン／オフ、タイミング、金額を表示するか）と、App Storeの評価をお願いするタイミングの判定に使う記録（初回利用日、請求を追加した回数、前回お願いした日とバージョン）もUserDefaultsに保存します。通知はiPhoneの中で予約するローカル通知で、通知の内容を開発者のサーバーへ送信しません。</p>
   <p>連携した Gmail のメールアドレス、OAuth access token、refresh token、有効期限、許可済み scope と、iCloud Mail のメールアドレス・App用パスワードは iOS Keychain にのみ保存します。UserDefaults や SwiftData には保存しません。</p>
 
   <h2>2. メールデータの利用</h2>
@@ -56,7 +57,7 @@
 
   <h2>7. 連携解除とデータ削除</h2>
   <p>利用者は、設定画面からアカウントごとにメール連携を解除できます。Gmail は Google 側の OAuth 許可を取り消し、端末の Keychain に保存されたメールアドレスと token を削除します。iCloud Mail は端末の Keychain に保存されたメールアドレスと App用パスワードを削除します。保存済みの請求はこの操作では削除されません。</p>
-  <p>「すべてのデータを削除」を実行すると、カード、請求、message ID、端末の Gmail アカウント情報と OAuth token、iCloud Mail のメールアドレスと App用パスワード、テーマ設定を削除します。クレスケ Pro の購入履歴は App Store で管理されるため削除されません。Google 側の許可も取り消す場合は、先に各 Gmail アカウントの連携を解除してください。</p>
+  <p>「すべてのデータを削除」を実行すると、カード、請求、message ID、端末の Gmail アカウント情報と OAuth token、iCloud Mail のメールアドレスと App用パスワード、通知の設定、テーマ設定を削除します。クレスケ Pro の購入履歴は App Store で管理されるため削除されません。Google 側の許可も取り消す場合は、先に各 Gmail アカウントの連携を解除してください。</p>
   <p>広告の同意設定を変更できる地域では、設定画面の「広告のプライバシー設定」から変更できます。Google が広告配信のために処理するデータについては、Google の案内に従ってください。</p>
 
   <h2>8. お問い合わせ</h2>
