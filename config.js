@@ -4,7 +4,7 @@
  */
 window.KURESUKE_CONFIG = {
   // 問い合わせ先メールアドレス（必須・全アプリ共通）。プライバシーポリシー第8章・サポートページに反映される。
-  contactEmail: "tzw000008@gmail.com",
+  contactEmail: "cannappworks@gmail.com",
 
   // 運営者名（必須）。フッターとプライバシーポリシーに表示。
   operator: "Cann App Works",
